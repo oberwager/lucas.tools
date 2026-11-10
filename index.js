@@ -125,8 +125,8 @@ window.onload = function () {
       }
 
       // Stats row
-      if (svc.uptime_90day_pct)
-        document.getElementById("hl-uptime-90").textContent = svc.uptime_90day_pct.toFixed(2) + "%";
+      if (svc.uptime_30day_pct)
+        document.getElementById("hl-uptime-30").textContent = svc.uptime_30day_pct.toFixed(2) + "%";
       if (svc.uptime_24hour_pct != null)
         document.getElementById("hl-uptime-24").textContent =
           svc.uptime_24hour_pct.toFixed(2) + "%";
