@@ -2,11 +2,8 @@
 <html lang="en" dir="ltr">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <title>Lucas Oberwager</title>
     <meta content="width=device-width,initial-scale=1" name="viewport" />
-    <meta content="#f7f7f7" name="msapplication-TileColor" />
-    <meta content="/favicon/browserconfig.xml" name="msapplication-config" />
     <meta content="#f7f7f7" name="theme-color" />
     <meta content="Lucas Oberwager" property="og:title" />
     <meta content="website" property="og:type" />
@@ -38,16 +35,7 @@
       type="font/woff2"
       crossorigin
     />
-    <link
-      rel="preload"
-      href="index.css"
-      as="style"
-      onload="
-        this.onload = null;
-        this.rel = 'stylesheet';
-      "
-    />
-    <noscript><link rel="stylesheet" href="index.css" /></noscript>
+    <link rel="stylesheet" href="index.css" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
@@ -124,36 +112,6 @@
         width: 64px;
       }
     </style>
-    <link
-      rel="preload"
-      as="image"
-      href="images/ecobux-1400.avif"
-      type="image/avif"
-      imagesrcset="
-                         images/ecobux-200.avif   200w,
-                         images/ecobux-341.avif   341w,
-                         images/ecobux-383.avif   383w,
-                         images/ecobux-448.avif   448w,
-                         images/ecobux-537.avif   537w,
-                         images/ecobux-616.avif   616w,
-                         images/ecobux-689.avif   689w,
-                         images/ecobux-761.avif   761w,
-                         images/ecobux-822.avif   822w,
-                         images/ecobux-889.avif   889w,
-                         images/ecobux-943.avif   943w,
-                         images/ecobux-997.avif   997w,
-                         images/ecobux-1042.avif 1042w,
-                         images/ecobux-1100.avif 1100w,
-                         images/ecobux-1151.avif 1151w,
-                         images/ecobux-1201.avif 1201w,
-                         images/ecobux-1249.avif 1249w,
-                         images/ecobux-1298.avif 1298w,
-                         images/ecobux-1349.avif 1349w,
-                         images/ecobux-1382.avif 1382w,
-                         images/ecobux-1400.avif 1400w"
-      imagesizes="(max-width: 1400px) 93vw, 1400px"
-      fetchpriority="high"
-    />
   </head>
   <body>
     <div class="content">
@@ -223,8 +181,7 @@
           <div class="worksImage">
             <a href="https://ecobux.org">
               <img
-                src="images/ecobux-1400.avif"
-                srcset="
+                data-srcset="
                   images/ecobux-200.avif   200w,
                   images/ecobux-341.avif   341w,
                   images/ecobux-383.avif   383w,
@@ -247,7 +204,7 @@
                   images/ecobux-1382.avif 1382w,
                   images/ecobux-1400.avif 1400w
                 "
-                sizes="(max-width: 1400px) 93vw, 1400px"
+                data-sizes="(max-width: 1400px) 93vw, 1400px"
                 loading="eager"
                 decoding="async"
                 fetchpriority="high"
@@ -295,8 +252,7 @@
           <div class="worksImage">
             <a href="https://trivio.me">
               <img
-                src="images/trivio-1400.avif"
-                srcset="
+                data-srcset="
                   images/trivio-200.avif   200w,
                   images/trivio-341.avif   341w,
                   images/trivio-383.avif   383w,
@@ -319,7 +275,7 @@
                   images/trivio-1382.avif 1382w,
                   images/trivio-1400.avif 1400w
                 "
-                sizes="(max-width: 1400px) 100vw, 1400px"
+                data-sizes="(max-width: 1400px) 100vw, 1400px"
                 loading="lazy"
                 decoding="async"
                 fetchpriority="low"
@@ -399,19 +355,80 @@
               see more at <a href="https://uptime.lucas.tools">uptime.lucas.tools</a>.
             </p>
 
-            <p>
-              Most recently, I pushed code to
-              <span id="curRepo"
-                ><a href="https://github.com/oberwager/d2-live">Oberwager/d2-live</a></span
-              >.
+            <p class="tracking-intro">
+                I'm always tracking what I'm reading, watching, and coding. Here are some of the things I'm
+                currently into:
             </p>
-            <p>
-              I am currently reading
-              <span id="curBook"
-                ><a href="https://openlibrary.org/works/OL19726995W">Iron Gold</a> by Pierce
-                Brown</span
-              >.
-            </p>
+            <div class="tracking-row">
+              <div class="tracking-item">
+                <p class="lb-label">reading now</p>
+                <div id="curBook" class="book-card">
+                  <div class="book-cover lb-skel"></div>
+                  <div class="book-meta">
+                    <div class="lb-skel book-skel--title"></div>
+                    <div class="lb-skel book-skel--author"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="tracking-item">
+                <p class="lb-label">last pushed</p>
+                <span id="curRepo"
+                  ><a href="https://github.com/oberwager/d2-live">Oberwager/d2-live</a></span
+                >
+              </div>
+            </div>
+            <div class="media-grid">
+            <div class="lb-section">
+              <p class="lb-label">recently on <a href="https://letterboxd.com/lucasobe">Letterboxd</a></p>
+              <div class="lb-grid" id="curFilm">
+                <div class="lb-card lb-card--skel">
+                  <div class="lb-poster lb-skel"></div>
+                  <div class="lb-skel lb-skel--title"></div>
+                  <div class="lb-skel lb-skel--stars"></div>
+                </div>
+                <div class="lb-card lb-card--skel">
+                  <div class="lb-poster lb-skel"></div>
+                  <div class="lb-skel lb-skel--title"></div>
+                  <div class="lb-skel lb-skel--stars"></div>
+                </div>
+                <div class="lb-card lb-card--skel">
+                  <div class="lb-poster lb-skel"></div>
+                  <div class="lb-skel lb-skel--title"></div>
+                  <div class="lb-skel lb-skel--stars"></div>
+                </div>
+                <div class="lb-card lb-card--skel">
+                  <div class="lb-poster lb-skel"></div>
+                  <div class="lb-skel lb-skel--title"></div>
+                  <div class="lb-skel lb-skel--stars"></div>
+                </div>
+              </div>
+            </div>
+            <div class="lfm-section">
+              <p class="lb-label">recently on <a href="https://www.last.fm/user/lucasobe">Last.fm</a></p>
+              <div class="lfm-grid" id="curTracks">
+                <div class="lfm-card lfm-card--skel">
+                  <div class="lfm-art lb-skel"></div>
+                  <div class="lb-skel lfm-skel--track"></div>
+                  <div class="lb-skel lfm-skel--artist"></div>
+                </div>
+                <div class="lfm-card lfm-card--skel">
+                  <div class="lfm-art lb-skel"></div>
+                  <div class="lb-skel lfm-skel--track"></div>
+                  <div class="lb-skel lfm-skel--artist"></div>
+                </div>
+                <div class="lfm-card lfm-card--skel">
+                  <div class="lfm-art lb-skel"></div>
+                  <div class="lb-skel lfm-skel--track"></div>
+                  <div class="lb-skel lfm-skel--artist"></div>
+                </div>
+                <div class="lfm-card lfm-card--skel">
+                  <div class="lfm-art lb-skel"></div>
+                  <div class="lb-skel lfm-skel--track"></div>
+                  <div class="lb-skel lfm-skel--artist"></div>
+                </div>
+              </div>
+            </div>
+            </div>
             <p>
               I love simple and optimized code. For example, this entire page transferred only
               <strong><span id="page-size">…</span></strong> to your browser. Thats
@@ -656,9 +673,7 @@
         </div>
       </div>
     </div>
-    <div class="separator">
-      <!-- Maybe put something in here? -->
-    </div>
+    <div class="separator"></div>
     <footer>
       <div class="footerContent">
         <a class="no-underline" href="#">

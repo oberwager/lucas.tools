@@ -7,6 +7,9 @@ function titleCase(s) {
     return t.charAt(0).toUpperCase() + t.substr(1).toLowerCase();
   });
 }
+function lbPoster(url, w, h) {
+  return url.replace(/-\d+-\d+-\d+-\d+-crop/, `-0-${w}-0-${h}-crop`);
+}
 function formatDuration(s) {
   if (s < 60) return s + "s";
   return Math.round(s / 60) + "m " + (s % 60) + "s";
@@ -47,6 +50,11 @@ scrollEvent = () => {
     const positionFromTop = elements[i].getBoundingClientRect().top;
 
     if (positionFromTop - windowHeight <= 0) {
+      const img = element.querySelector("img[data-srcset]");
+      if (img && !img.srcset) {
+        img.srcset = img.dataset.srcset;
+        img.sizes = img.dataset.sizes;
+      }
       element.classList.add("worksInView");
       element.classList.remove("hidden");
     }
@@ -63,7 +71,7 @@ window.onload = function () {
   sticky = container.offsetTop;
   elements = document.querySelectorAll(".hidden");
   windowHeight = window.innerHeight;
-  scrollEvent();
+  requestAnimationFrame(scrollEvent);
   window.addEventListener("scroll", scrollEvent);
   window.addEventListener("resize", function () {
     windowHeight = window.innerHeight;
@@ -75,12 +83,52 @@ window.onload = function () {
   fetch("https://openlibrary.org/people/lucasobe/books/currently-reading.json")
     .then((res) => res.json())
     .then((data) => {
-      document.getElementById("curBook").innerHTML = data.reading_log_entries
-        .map(
-          (e) =>
-            `<a href="https://openlibrary.org${e.work.key}">${titleCase(e.work.title)}</a> by ${titleCase(e.work.author_names[0])}`,
-        )
-        .join(" and ");
+      const e = data.reading_log_entries?.[0];
+      if (!e) return;
+      const title = titleCase(e.work.title);
+      const author = titleCase(e.work.author_names?.[0] || "");
+      const url = `https://openlibrary.org${e.work.key}`;
+      const coverUrl = e.work.cover_id
+        ? `https://covers.openlibrary.org/b/id/${e.work.cover_id}-M.jpg`
+        : null;
+      document.getElementById("curBook").innerHTML =
+        `<a class="book-card no-underline" href="${url}">` +
+        (coverUrl ? `<img class="book-cover" src="${coverUrl}" alt="${title}" loading="lazy">` : "") +
+        `<div class="book-meta">` +
+        `<span class="book-title">${title}</span>` +
+        `<span class="book-author">${author}</span>` +
+        `</div></a>`;
+    })
+    .catch(console.error);
+
+  // Last.fm recently played
+  fetch(
+    "https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=lucasobe&api_key=1de06f62b7d8a0300bec8ed5b05598e8&format=json&limit=4",
+  )
+    .then((r) => r.json())
+    .then((data) => {
+      const tracks = (data.recenttracks?.track || []).slice(0, 4);
+      if (!tracks.length) return;
+      document.getElementById("curTracks").innerHTML = tracks
+        .map((t) => {
+          const nowPlaying = t["@attr"]?.nowplaying === "true";
+          const art = t.image?.[2]?.["#text"] || "";
+          return (
+            `<a class="lfm-card no-underline" href="${t.url}">` +
+            `<div class="lfm-art-wrap">` +
+            (art
+              ? `<img class="lfm-art" src="${art}" alt="${t.name}" loading="lazy">`
+              : `<div class="lfm-art lfm-art--blank"></div>`) +
+            (nowPlaying
+              ? `<div class="lfm-now"><span class="lfm-bar"></span><span class="lfm-bar"></span><span class="lfm-bar"></span></div>`
+              : "") +
+            `</div>` +
+            `<span class="lfm-track">${t.name}</span>` +
+            `<span class="lfm-artist">${t.artist?.["#text"] || ""}</span>` +
+            `</a>`
+          );
+        })
+        .join("");
     })
     .catch(console.error);
 
@@ -122,6 +170,24 @@ window.onload = function () {
         document.getElementById("curRepo").innerHTML =
           `<a href="${seen.repo_url}">${seen.repo}</a>, ` +
           `${timeSince(new Date(seen.pushed_at)) || "just now"} ago`;
+      }
+
+      // Letterboxd recently watched
+      const lbMovies = stats.letterboxd?.recent_movies || [];
+      if (lbMovies.length) {
+        document.getElementById("curFilm").innerHTML = lbMovies
+          .map((m) => {
+            const stars =
+              "★".repeat(Math.floor(m.rating)) + (m.rating % 1 >= 0.5 ? "½" : "");
+            return (
+              `<a class="lb-card no-underline" href="${m.url}">` +
+              `<img class="lb-poster" src="${lbPoster(m.poster_url, 150, 225)}" alt="${m.title}" loading="lazy">` +
+              `<span class="lb-card-title">${m.title}</span>` +
+              (stars ? `<span class="lb-stars">${stars}</span>` : "") +
+              `</a>`
+            );
+          })
+          .join("");
       }
 
       // Stats row
