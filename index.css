@@ -228,23 +228,17 @@ footer svg {
 
 img {
   -webkit-user-drag: none;
-  -khtml-user-drag: none;
-  -moz-user-drag: none;
-  -o-user-drag: none;
-  user-drag: none;
   border-radius: 0.3rem;
 }
 
 .works {
   font-family: "Raleway", serif;
-  transition: transform 0.5s;
-  transition-duration: 0.5s;
   transition: all 2s;
   backface-visibility: hidden;
   -webkit-font-smoothing: subpixel-antialiased;
   width: 93vw;
   max-width: 1312px;
-  margin: -2vh auto;
+  margin: -2vh auto 2rem;
 }
 .worksItem:nth-of-type(odd) {
   text-align: right;
@@ -841,6 +835,273 @@ li.footerSocial {
 }
 .hl-shield:hover::after {
   opacity: 1;
+}
+
+/* ── Book cover card ── */
+.book-card {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+.book-cover {
+  width: 50px;
+  height: 75px;
+  object-fit: cover;
+  border-radius: 3px;
+  flex-shrink: 0;
+  display: block;
+}
+.book-cover.lb-skel {
+  width: 50px;
+  height: 75px;
+}
+.book-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  justify-content: center;
+}
+.book-title {
+  font-family: "Quicksand", sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.book-author {
+  font-family: "Quicksand", sans-serif;
+  font-size: 0.75rem;
+  opacity: 0.55;
+}
+.book-skel--title {
+  width: 100px;
+  height: 0.88rem;
+}
+.book-skel--author {
+  width: 70px;
+  height: 0.75rem;
+}
+
+/* ── Media grid (Letterboxd + Last.fm side by side) ── */
+.media-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin: 1em 0;
+}
+@media (max-width: 540px) {
+  .media-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.media-grid .lb-section,
+.media-grid .lfm-section {
+  margin: 0;
+  min-width: 0;
+}
+.media-grid .lb-grid,
+.media-grid .lfm-grid {
+  flex-wrap: wrap;
+}
+
+/* ── Tracking row (reading + last pushed) ── */
+.tracking-row {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin: 1.25em 0 0.25em;
+}
+.tracking-item {
+  flex: 1;
+  min-width: 150px;
+}
+.tracking-item .lb-label {
+  margin-bottom: 0.3rem;
+}
+.tracking-item span {
+  font-family: "Quicksand", sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+/* ── Letterboxd section ── */
+.lb-section {
+  margin: 0.25em 0 1.5em;
+}
+.lb-label {
+  font-family: "Cutive Mono", monospace;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--t);
+  margin: 0 0 0.65rem;
+}
+.lb-grid {
+  display: flex;
+  gap: 0.75rem;
+  overflow-x: auto;
+}
+.lb-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  flex-shrink: 0;
+  width: 80px;
+}
+.lb-card:hover .lb-poster {
+  opacity: 0.8;
+}
+.lb-poster {
+  width: 80px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 4px;
+  display: block;
+  transition: opacity 0.2s;
+}
+.lb-card-title {
+  font-family: "Quicksand", sans-serif;
+  font-size: 0.72rem;
+  line-height: 1.3;
+  height: 1.872rem;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.lb-stars {
+  color: var(--y);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  height: 0.75rem;
+  line-height: 1;
+}
+/* skeleton */
+.lb-card--skel {
+  pointer-events: none;
+}
+.lb-skel {
+  border-radius: 3px;
+  background: linear-gradient(
+    90deg,
+    rgba(36, 123, 160, 0.07) 25%,
+    rgba(36, 123, 160, 0.14) 50%,
+    rgba(36, 123, 160, 0.07) 75%
+  );
+  background-size: 200% 100%;
+  animation: lb-shimmer 1.6s ease-in-out infinite;
+}
+.lb-poster.lb-skel {
+  width: 80px;
+  height: 120px;
+  border-radius: 4px;
+}
+.lb-skel--title {
+  width: 100%;
+  height: 1.872rem;
+}
+.lb-skel--stars {
+  width: 55%;
+  height: 0.75rem;
+}
+@keyframes lb-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ── Last.fm section ── */
+.lfm-section {
+  margin: 1.25em 0 0;
+}
+.lfm-grid {
+  display: flex;
+  gap: 0.75rem;
+  overflow-x: auto;
+}
+.lfm-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  flex-shrink: 0;
+  width: 80px;
+}
+.lfm-card--skel {
+  pointer-events: none;
+}
+.lfm-art-wrap {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  flex-shrink: 0;
+}
+.lfm-art {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 4px;
+  display: block;
+  transition: opacity 0.2s;
+}
+.lfm-art--blank {
+  background: rgba(36, 123, 160, 0.08);
+  border-radius: 4px;
+}
+.lfm-card:hover .lfm-art {
+  opacity: 0.8;
+}
+.lfm-track {
+  font-family: "Quicksand", sans-serif;
+  font-size: 0.72rem;
+  line-height: 1.3;
+  height: 0.936rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lfm-artist {
+  font-family: "Quicksand", sans-serif;
+  font-size: 0.65rem;
+  line-height: 1.2;
+  height: 0.78rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: 0.5;
+}
+/* skeleton sizes — reuses lb-skel shimmer animation */
+.lfm-skel--track {
+  width: 100%;
+  height: 0.936rem;
+}
+.lfm-skel--artist {
+  width: 65%;
+  height: 0.78rem;
+}
+/* now-playing equalizer overlay */
+.lfm-now {
+  position: absolute;
+  bottom: 5px;
+  left: 5px;
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+  padding: 2px 4px;
+  background: rgba(0, 0, 0, 0.45);
+  border-radius: 3px;
+}
+.lfm-bar {
+  width: 3px;
+  border-radius: 2px;
+  background: var(--g);
+  transform-origin: bottom;
+  animation: lfm-eq 0.7s ease-in-out infinite alternate;
+}
+.lfm-bar:nth-child(1) { height: 55%; animation-delay: 0s; }
+.lfm-bar:nth-child(2) { height: 100%; animation-delay: 0.15s; }
+.lfm-bar:nth-child(3) { height: 40%; animation-delay: 0.3s; }
+@keyframes lfm-eq {
+  from { transform: scaleY(0.25); }
+  to   { transform: scaleY(1); }
 }
 
 /* ── Cache timestamp ── */
