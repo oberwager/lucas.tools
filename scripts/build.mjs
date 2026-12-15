@@ -97,7 +97,7 @@ let html = read("index.html");
 
 // Responsive images: the srcset widths in index.html decide which sizes get encoded.
 // Names carry a hash of the source PNG and settings, so a changed image gets new URLs.
-const AVIF = { quality: 42, effort: 9, chromaSubsampling: "4:2:0" };
+const AVIF = { quality: 42, effort: 6, chromaSubsampling: "4:2:0" };
 const IMAGE = /images\/([\w-]+)-(\d+)\.avif/g;
 const imageHash = new Map();
 const images = new Set(html.match(IMAGE));
