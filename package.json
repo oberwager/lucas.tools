@@ -1,17 +1,22 @@
 {
   "name": "lucas.tools",
   "version": "1.0.0",
-  "main": "index.html",
+  "private": true,
+  "type": "module",
   "repository": "git@github.com:Watt3r/lucas.tools.git",
   "author": "Watt3r <git@lucas.tools>",
   "license": "GPL-3.0-or-later",
-  "dependencies": {
-    "eslint": "^7.22.0",
-    "eslint-config-google": "^0.14.0",
-    "eslint-config-prettier": "^6.11.0",
-    "prettier": "^2.2.1"
-  },
+  "packageManager": "pnpm@12.29.0",
   "scripts": {
+    "build": "node scripts/build.mjs . dist",
+    "lint": "oxlint",
     "prettier": "prettier --write ."
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "html-minifier-terser": "^7.2.0",
+    "lightningcss": "^1.33.0",
+    "oxlint": "^1.98.0",
+    "prettier": "^3.10.3"
   }
 }

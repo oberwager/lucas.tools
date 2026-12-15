@@ -75,7 +75,7 @@
         font-weight: 300;
         font-style: normal;
         font-display: swap;
-        unicode-range: U+0020-007E, U+00AE, U+2013, U+00E0-00FF;
+        unicode-range: U+0020-007E, U+00AE, U+2013;
       }
       @font-face {
         font-family: "Raleway";
@@ -83,7 +83,7 @@
         font-weight: 400;
         font-style: normal;
         font-display: swap;
-        unicode-range: U+0020-007E, U+00E0-00FF;
+        unicode-range: U+0020-007E;
       }
       html {
         scroll-behavior: smooth;
@@ -151,7 +151,7 @@
                          images/ecobux-1349.avif 1349w,
                          images/ecobux-1382.avif 1382w,
                          images/ecobux-1400.avif 1400w"
-      imagesizes="(max-width: 1400px) 93vw, 1400px"
+      imagesizes="(min-width: 1411px) 640px, (min-width: 1000px) calc(46.5vw - 16px), 93vw"
       fetchpriority="high"
     />
   </head>
@@ -247,7 +247,7 @@
                   images/ecobux-1382.avif 1382w,
                   images/ecobux-1400.avif 1400w
                 "
-                sizes="(max-width: 1400px) 93vw, 1400px"
+                sizes="(min-width: 1411px) 640px, (min-width: 1000px) calc(46.5vw - 16px), 93vw"
                 loading="eager"
                 decoding="async"
                 fetchpriority="high"
@@ -319,7 +319,7 @@
                   images/trivio-1382.avif 1382w,
                   images/trivio-1400.avif 1400w
                 "
-                sizes="(max-width: 1400px) 100vw, 1400px"
+                sizes="(min-width: 1411px) 640px, (min-width: 1000px) calc(46.5vw - 16px), 93vw"
                 loading="lazy"
                 decoding="async"
                 fetchpriority="low"

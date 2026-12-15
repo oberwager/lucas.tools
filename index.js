@@ -1,7 +1,5 @@
 const header = document.getElementById("header");
 let sticky = header.offsetTop;
-let worksTimeout;
-let typeTimeout;
 function titleCase(s) {
   return s.replace(/\w\S*/g, function (t) {
     return t.charAt(0).toUpperCase() + t.substr(1).toLowerCase();
@@ -35,8 +33,6 @@ scrollEvent = () => {
   if (window.pageYOffset >= sticky) {
     header.classList.add("sticky");
     header.children[0].classList.remove("type");
-    clearTimeout(worksTimeout);
-    clearTimeout(typeTimeout);
   } else {
     header.classList.remove("sticky");
   }
@@ -85,27 +81,19 @@ window.onload = function () {
     .catch(console.error);
 
   // Page weight via Resource Timing API
-  let last = 0;
-  const pageSizeIv = setInterval(() => {
-    const nav = performance.getEntriesByType("navigation")[0];
-    const resources = performance.getEntriesByType("resource");
-    let total = nav ? nav.transferSize : 0;
-    resources.forEach((r) => {
-      total += r.transferSize;
-    });
-    const el = document.getElementById("page-size");
-    if (total > 0 && el) {
-      el.textContent = (total / 1024).toFixed(0) + " KB";
-      if (total === last) clearInterval(pageSizeIv);
-      last = total;
-    }
-    const avgWebPageSize = 3106816; // https://www.speedcurve.com/blog/web-performance-page-bloat/
-    const ratio = Math.floor(avgWebPageSize / total);
-    document.getElementById("size-ratio").textContent = ratio;
-  }, 500);
+  const avgWebPageSize = 3106816; // https://www.speedcurve.com/blog/web-performance-page-bloat/
+  const sizeEl = document.getElementById("page-size");
+  const ratioEl = document.getElementById("size-ratio");
+  let pageBytes = performance.getEntriesByType("navigation")[0]?.transferSize || 0;
+  new PerformanceObserver((list) => {
+    for (const e of list.getEntries()) pageBytes += e.transferSize;
+    if (!pageBytes) return;
+    sizeEl.textContent = (pageBytes / 1024).toFixed(0) + " KB";
+    ratioEl.textContent = Math.floor(avgWebPageSize / pageBytes);
+  }).observe({ type: "resource", buffered: true });
 
   // Homelab cluster stats — single call covers uptime, last deploy, and cluster health
-  fetch("https://api.lucas.tools/v1/stats")
+  fetch("/api/v1/stats")
     .then((res) => res.json())
     .then((stats) => {
       const svc = stats.services || {};
