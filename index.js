@@ -80,16 +80,47 @@ window.onload = function () {
     })
     .catch(console.error);
 
-  // Page weight via Resource Timing API
+  // Page weight via Resource Timing API: every file the page loaded, from the network
+  // or the cache, to compare with the average website's full load.
   const avgWebPageSize = 3106816; // https://www.speedcurve.com/blog/web-performance-page-bloat/
-  const sizeEl = document.getElementById("page-size");
-  const ratioEl = document.getElementById("size-ratio");
-  let pageBytes = performance.getEntriesByType("navigation")[0]?.transferSize || 0;
-  new PerformanceObserver((list) => {
-    for (const e of list.getEntries()) pageBytes += e.transferSize;
-    if (!pageBytes) return;
-    sizeEl.textContent = (pageBytes / 1024).toFixed(0) + " KB";
-    ratioEl.textContent = Math.floor(avgWebPageSize / pageBytes);
+  const fmt = (n) => n.toLocaleString("en-US");
+  const size = (n) => (n < 5120 ? fmt(n) + " bytes" : fmt(Math.round(n / 1024)) + " KB");
+  // Safari reports 0 bytes for cached files, so read them back from its cache. Text is
+  // cached decoded; gzip estimates its compressed size, slightly over Brotli/Zstandard.
+  const cachedSizes = {};
+  const cachedSize = (url) =>
+    (cachedSizes[url] ??= fetch(url, { cache: "force-cache" })
+      .then((r) =>
+        r.headers.has("content-encoding")
+          ? new Response(r.body.pipeThrough(new CompressionStream("gzip"))).blob()
+          : r.blob(),
+      )
+      .then(
+        (b) => b.size,
+        () => 0,
+      ));
+  const entries = performance.getEntriesByType("navigation");
+  new PerformanceObserver(async (list) => {
+    entries.push(...list.getEntries());
+    const seen = new Set();
+    let sent = 0;
+    let weight = 0;
+    let cached = false;
+    for (const e of entries) {
+      // Skip cachedSize's refetches, and other origins: they report 0 without Timing-Allow-Origin.
+      if (seen.has(e.name) || !e.name.startsWith(location.origin)) continue;
+      seen.add(e.name);
+      const body = e.encodedBodySize || (await cachedSize(e.name));
+      if (!body) return; // an unknown size would inflate the ratio
+      sent += e.transferSize;
+      weight += body + 300; // Resource Timing counts 300 bytes of headers per response
+      cached ||= e.transferSize < body;
+    }
+    document.getElementById("page-weight").textContent = size(weight);
+    document.getElementById("size-ratio").textContent =
+      fmt(Math.floor(avgWebPageSize / weight)) + "X";
+    document.getElementById("page-sent").textContent = size(sent);
+    document.getElementById("page-visit").hidden = !cached;
   }).observe({ type: "resource", buffered: true });
 
   // Homelab cluster stats — single call covers uptime, last deploy, and cluster health

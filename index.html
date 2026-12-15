@@ -131,8 +131,6 @@
       href="images/ecobux-1400.avif"
       type="image/avif"
       imagesrcset="
-                         images/ecobux-200.avif   200w,
-                         images/ecobux-341.avif   341w,
                          images/ecobux-383.avif   383w,
                          images/ecobux-448.avif   448w,
                          images/ecobux-537.avif   537w,
@@ -226,8 +224,6 @@
               <img
                 src="images/ecobux-1400.avif"
                 srcset="
-                  images/ecobux-200.avif   200w,
-                  images/ecobux-341.avif   341w,
                   images/ecobux-383.avif   383w,
                   images/ecobux-448.avif   448w,
                   images/ecobux-537.avif   537w,
@@ -298,8 +294,6 @@
               <img
                 src="images/trivio-1400.avif"
                 srcset="
-                  images/trivio-200.avif   200w,
-                  images/trivio-341.avif   341w,
                   images/trivio-383.avif   383w,
                   images/trivio-448.avif   448w,
                   images/trivio-537.avif   537w,
@@ -414,9 +408,15 @@
               >.
             </p>
             <p>
-              I love simple and optimized code. For example, this entire page transferred only
-              <strong><span id="page-size">…</span></strong> to your browser. Thats
-              <strong><span id="size-ratio">…</span>X</strong> smaller than the average website!
+              I love simple and optimized code. For example, this entire page weighs only
+              <strong id="page-weight">…</strong>. That's
+              <strong id="size-ratio">…X</strong> lighter than the average website!<span
+                id="page-visit"
+                hidden
+              >
+                This visit transferred just <strong id="page-sent"></strong>; the rest came from
+                your cache.</span
+              >
             </p>
           </div>
         </div>

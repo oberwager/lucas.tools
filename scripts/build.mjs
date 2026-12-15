@@ -98,6 +98,10 @@ let html = read("index.html");
 // Responsive images: the srcset widths in index.html decide which sizes get encoded.
 // Names carry a hash of the source PNG and settings, so a changed image gets new URLs.
 const AVIF = { quality: 42, effort: 6, chromaSubsampling: "4:2:0" };
+// A 1x screen never asks for more than 929px (93vw of a 999px window), so widths from
+// 997 up only reach high-density screens, where artifacts are too small to see.
+const HIDPI = { minWidth: 997, quality: 30 };
+const avifFor = (width) => (width >= HIDPI.minWidth ? { ...AVIF, quality: HIDPI.quality } : AVIF);
 const IMAGE = /images\/([\w-]+)-(\d+)\.avif/g;
 const imageHash = new Map();
 const images = new Set(html.match(IMAGE));
@@ -106,7 +110,7 @@ for (const file of images) {
   const name = file.replace(IMAGE, "$1");
   if (imageHash.has(name)) continue;
   const png = readFileSync(join(src, "images", `${name}.png`));
-  imageHash.set(name, hash(Buffer.concat([png, Buffer.from(JSON.stringify(AVIF))])));
+  imageHash.set(name, hash(Buffer.concat([png, Buffer.from(JSON.stringify([AVIF, HIDPI]))])));
 }
 html = html.replace(
   IMAGE,
@@ -120,7 +124,7 @@ await Promise.all(
     if (+width > max) throw new Error(`${file} is wider than images/${name}.png (${max}px)`);
     await source
       .resize(+width)
-      .avif(AVIF)
+      .avif(avifFor(+width))
       .toFile(join(out, `images/${name}-${width}.${imageHash.get(name)}.avif`));
   }),
 );
