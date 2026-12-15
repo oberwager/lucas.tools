@@ -1,0 +1,16 @@
+// Cloudflare Workers with static assets. `pnpm build` writes dist/, `wrangler deploy` uploads it.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "lucas-tools",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "dist",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    // Everything else is served straight from dist/ without running the Worker.
+    "run_worker_first": ["/api", "/api/*"],
+  },
+  "routes": [{ "pattern": "lucas.tools", "custom_domain": true }],
+}

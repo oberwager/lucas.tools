@@ -1,4 +1,4 @@
-// Builds the deployable site into dist/ (Cloudflare Pages build output directory).
+// Builds the deployable site into dist/ (the Worker's static assets directory, see wrangler.jsonc).
 //   - minifies index.html, index.css and index.js
 //   - names CSS/JS by content hash under /assets/ so they can be cached forever
 // Usage: node scripts/build.mjs <repoDir> <outDir>
@@ -16,7 +16,7 @@ const hash = (text) => createHash("sha256").update(text).digest("hex").slice(0, 
 
 // Copy public files
 const PRIVATE =
-  /^(\.|README\.md$|package\.json$|pnpm-(lock|workspace)\.yaml$|scripts\/|functions\/|index\.(html|css|js)$)/;
+  /^(\.|README\.md$|package\.json$|pnpm-(lock|workspace)\.yaml$|scripts\/|worker\/|wrangler\.jsonc$|index\.(html|css|js)$)/;
 const files = execFileSync(
   "git",
   ["-C", src, "ls-files", "--cached", "--others", "--exclude-standard"],

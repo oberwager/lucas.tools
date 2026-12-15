@@ -10,7 +10,7 @@ const CROSS_ORIGIN_HEADERS = [
   "timing-allow-origin",
 ];
 
-export async function onRequest({ request }) {
+export async function proxyApi(request) {
   if (request.method !== "GET" && request.method !== "HEAD") {
     return new Response(null, { status: 405, headers: { Allow: "GET, HEAD" } });
   }
